@@ -1,0 +1,48 @@
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: yu-picture-backend
+  # 数据库配置
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/night_picture
+    username: root
+    password: 1234
+  # Redis 配置
+  redis:
+    database: 0
+    host: 127.0.0.1
+    port: 6379
+    timeout: 5000
+  profiles:
+    active: local
+# 接口文档配置
+knife4j:
+  enable: true
+  openapi:
+    title: "接口文档"
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.picture.picturebacked.controller
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+# 对象存储配置（需要从腾讯云获取）
+cos:
+  client:
+    host: ${cos.client.host}
+    secretId: ${cos.client.secretId}
+    secretKey: ${cos.client.secretKey}
+    region: ${cos.client.region}
+    bucket: ${cos.client.bucket}
+aliYunAi:
+  apiKey: ${aliYunAi.apiKey}
+douBaoApk:
+  apiKey: ${douBaoApk.apiKey}
+
